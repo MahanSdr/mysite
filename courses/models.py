@@ -1,5 +1,6 @@
 from django.db import models
 from django.core.validators import MinValueValidator
+from django.db.models import Q
 
 # Create your models here.
 class Instructor(models.Model):
@@ -53,7 +54,36 @@ class Course(models.Model):
         ordering = ['title', 'created_at']
 
 class Student(models.Model):
-    first_name = models.CharField(max_length=100)
-    last_name = models.CharField(max_length=100)
+    full_name = models.CharField(max_length=100)
     email = models.EmailField(unique=True)
     date_of_membership = models.DateField(auto_now_add=True)
+
+    def __str__(self):
+        return f"students full name = {self.full_name}"
+
+class Enrollment(models.Model):
+    student = models.ForeignKey(Student, on_delete=models.CASCADE)
+    course = models.ForeignKey(Course, on_delete=models.CASCADE)
+    class Status_choices(models.TextChoices):
+        ACTIVE  = 'Active', 'ACTIVE'
+        CANCELLED = 'Cancelled', 'CANCELLED'
+
+    status = models.CharField(max_length=15, choices=Status_choices.choices, default=Status_choices.CANCELLED)
+    date_of_enrollment = models.DateField(auto_now_add=True)
+
+    class Meta():
+        constraints = [
+            models.UniqueConstraint(
+                fields=['student', 'course'],
+                condition=Q(status='active'),
+                name='unique_active_registration'
+            )
+        ]
+
+        ordering = ['status', 'date_of_enrollment'] 
+
+    def __str__(self):
+        return f"status = {self.status}"
+
+class Lesson(models.Model):
+    title = models.CharField(max_length=200)
