@@ -44,17 +44,13 @@ class Course(models.Model):
         DRAFT = "DRAFT", "Draft"
         PUBLISHED = "PUBLISHED", "Published"
 
-    status = models.CharField(
-        max_length=10,
-        choices=Status.choices,
-        default=Status.DRAFT)
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.DRAFT)
 
     def __str__(self):
         return f"Course name = {self.title} , Stage = {self.stage} , Instructor = {self.instructor}"
 
     class Meta:
         ordering = ['title', 'created_at']
-
 
 class Student(models.Model):
     first_name = models.CharField(max_length=100)
