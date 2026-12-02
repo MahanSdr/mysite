@@ -83,7 +83,7 @@ class Enrollment(models.Model):
 
     def __str__(self):
         if self.status == True:
-            return f"for student = {self.student}, in Course ={self.course} "
+            return f"for student student full name = {self.student}, in Course ={self.course} "
         elif self.status == False:
             return f"{self.student} : This Student enrollment in this course [{self.course}] is deactivated"
         else:
@@ -92,5 +92,19 @@ class Enrollment(models.Model):
 class Lesson(models.Model):
     title = models.CharField(max_length=200)
     content = models.TextField()
-    course = models.ForeignKey(Course)
+    course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name="lessons")
+    order = models.PositiveSmallIntegerField()
+
+    class Meta():#every lesson has it own ordering number 
+        constraints = [
+            models.UniqueConstraint(
+                fields=["course", "order"],
+                name = 'unique_lesson_order_per_course'
+            )
+        ]
+
+        ordering = ['course', 'order']
+
+    def __str__(self):
+        return f"{self.title} - {self.course.title}"
 
