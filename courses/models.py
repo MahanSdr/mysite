@@ -61,29 +61,36 @@ class Student(models.Model):
     def __str__(self):
         return f"students full name = {self.full_name}"
 
+    class Meta():
+        ordering = ['full_name', 'email']
+
 class Enrollment(models.Model):
     student = models.ForeignKey(Student, on_delete=models.CASCADE)
     course = models.ForeignKey(Course, on_delete=models.CASCADE)
-    class Status_choices(models.TextChoices):
-        ACTIVE  = 'Active', 'ACTIVE'
-        CANCELLED = 'Cancelled', 'CANCELLED'
-
-    status = models.CharField(max_length=15, choices=Status_choices.choices, default=Status_choices.CANCELLED)
+    status = models.BooleanField(default=True, null=True)#True = Active, False = Deactive, none = ongoing 
     date_of_enrollment = models.DateField(auto_now_add=True)
 
-    class Meta():
+    class Meta():#only on aktive course for course 
         constraints = [
             models.UniqueConstraint(
                 fields=['student', 'course'],
-                condition=Q(status='active'),
+                condition=Q(status=True),
                 name='unique_active_registration'
             )
         ]
 
-        ordering = ['status', 'date_of_enrollment'] 
+        ordering = ['-status', 'date_of_enrollment'] 
 
     def __str__(self):
-        return f"status = {self.status}"
+        if self.status == True:
+            return f"for student = {self.student}, in Course ={self.course} "
+        elif self.status == False:
+            return f"{self.student} : This Student enrollment in this course [{self.course}] is deactivated"
+        else:
+            return f"this students[{self.student}] Enrollment is in Ongoing Status in this course : {self.course}"
 
 class Lesson(models.Model):
     title = models.CharField(max_length=200)
+    content = models.TextField()
+    course = models.ForeignKey(Course)
+
