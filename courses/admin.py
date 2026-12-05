@@ -1,13 +1,14 @@
 from django.contrib import admin
-from courses.models import*
+import django.apps
  
 # Register your models here.
 #admin username = admin , password = admin
 
-admin.site.register(Instructor)
-admin.site.register(Category)
-admin.site.register(Course)
-admin.site.register(Student)
-admin.site.register(Enrollment)
+models = django.apps.apps.get_models()
 
+for model in models:
+    try:
+        admin.site.register(model)
+    except admin.sites.AlreadyRegistered:
+        pass
 
