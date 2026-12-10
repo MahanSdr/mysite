@@ -103,3 +103,37 @@ class CourseDetailSerializer(serializers.ModelSerializer):
         model = Course
         fields = '__all__'
         read_only_fields = ['status']
+
+class CourseCreateSerializer(serializers.ModelSerializer):
+    instructor_id = serializers.PrimaryKeyRelatedField(
+        queryset = Instructor.objects.all(),
+        source = 'instructor',
+        write_only = True
+    )
+
+    category_id = serializers.PrimaryKeyRelatedField(
+        queryset = Category.objects.all(),
+        source = 'category',
+        write_only = True 
+    )
+
+    class Meta:
+        model = Course
+        fields = [
+            'id',
+            'title',
+            'price',
+            'instructor_id',
+            'category_id',
+        ]
+
+        extra_kwargs = {
+            'title' : {'min_length':5}
+        }
+
+    def validate_price(self,value):
+        if value < 0:
+            raise serializers.ValidationError(
+                'price cannot be negative.'
+            )
+        return value
