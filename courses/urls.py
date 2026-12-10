@@ -1,8 +1,11 @@
-from django.urls import path
-from courses.views import *
+from django.urls import path, include
+from .views import Courseviewset
+from rest_framework.routers import DefaultRouter
+
+router = DefaultRouter()
+
+router.register('courses',Courseviewset,basename='course')
 
 urlpatterns = [
-    path('',index_view),
-    path('about',about_view),
-    path('contact',contact_view)
+    path('api/',include(router.urls)),
 ]
