@@ -62,6 +62,7 @@ class CourseSerializers(serializers.ModelSerializer):
     class Meta:
         model = Course
         fields = '__all__'
+        read_only_fields = ['statuse']
 
 class StudentSerializers(serializers.ModelSerializer):
     class Meta:
@@ -77,3 +78,28 @@ class LessonSerializers(serializers.ModelSerializer):
     class Meta:
         model = Lesson
         fields = '__all__'
+
+class CourseListSerializer(serializers.ModelSerializer):
+
+    instructor = InstructorSerializer(read_only=True)
+    category = CategorySerializer(read_only=True)
+
+    class Meta:
+        model = Course
+        fields = '__all__'
+        read_only_fields = ['status']
+
+class CourseDetailSerializer(serializers.ModelSerializer):
+
+    instructor = InstructorSerializer(read_only=True)
+    category = CategorySerializer(read_only=True)
+
+    lessons = LessonSerializers(
+        many=True,
+        read_only=True
+    )
+
+    class Meta:
+        model = Course
+        fields = '__all__'
+        read_only_fields = ['status']
