@@ -17,7 +17,7 @@ class Courseviewset(mixins.ListModelMixin,mixins.RetrieveModelMixin,mixins.Creat
 
     def get_queryset(self):
 
-        queryset = Course.objects.select_related('instructor,categorty')
+        queryset = Course.objects.select_related('instructor','category')
 
         if self.action == 'publish':
             return queryset
