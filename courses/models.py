@@ -65,13 +65,12 @@ class Student(models.Model):
     full_name = models.CharField(max_length=100)
     email = models.EmailField(unique=True)
     date_of_membership = models.DateField(auto_now_add=True)
-
-
     def __str__(self):
         return f"students full name = {self.full_name}"
 
     class Meta():
         ordering = ['full_name', 'email']
+
 
 class Enrollment(models.Model):
     student = models.ForeignKey(Student, on_delete=models.CASCADE)
