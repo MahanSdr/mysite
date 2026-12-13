@@ -1,6 +1,6 @@
 from django.shortcuts import render
 from django.http import HttpResponse,JsonResponse
-from rest_framework import viewsets, mixins
+from rest_framework import viewsets, mixins, status
 from rest_framework.decorators import action
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
@@ -49,7 +49,7 @@ class Courseviewset(mixins.ListModelMixin,mixins.RetrieveModelMixin,mixins.Creat
         course = self.get_object()
 
         if not course.lessons.exists():
-            return self.response(
+            return Response(
                 {
                     'error':'A course must have at least on lesson to be published'
                 },
@@ -62,5 +62,5 @@ class Courseviewset(mixins.ListModelMixin,mixins.RetrieveModelMixin,mixins.Creat
             {
                 'message':'Course published successfully'
             },
-            status=status.HTTP_200_ok
+            status=status.HTTP_200_OK
         )
