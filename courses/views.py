@@ -73,21 +73,12 @@ def check_delete_permission(request):
 
     user = request.user
 
-    # Authentication
-    if not user.is_authenticated:
-        return Response(
-            {'detail': 'Authentication required.'},
-            status=401
-        )
-
-    # Check Admin permission
     if user.is_staff:
         return Response({
             'message': 'You have permission to delete courses.',
             'user_type': 'Admin'
         })
 
-    # Check Student
     if hasattr(user, 'student'):
         return Response({
             'message': 'You are authenticated but cannot delete courses.',
