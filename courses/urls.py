@@ -8,5 +8,5 @@ router.register('courses',Courseviewset,basename='course')
 
 urlpatterns = [
     path('api/',include(router.urls)),
-    path('checkpermission', check_delete_permission, name='checkpermnission')
+    path('check-permission', check_delete_permission, name='checkpermnission')
 ]
